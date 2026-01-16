@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: solana-copy-trader-api
+    env: docker
+    plan: standard
+    region: singapore
+    healthCheckPath: /health
+    
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: LOG_LEVEL
+        value: info
+      - key: SOLANA_RPC_URL
+        fromDatabase:
+          name: solana_rpc_url
+      - key: SOLANA_NETWORK
+        value: devnet
+      - key: DATABASE_URL
+        fromDatabase:
+          name: postgres_url
+      - key: JWT_SECRET
+        sync: false
+
+databases:
+  - name: postgres
+    plan: standard
+    region: singapore
+    ipAllowList:
+      - cidr: 0.0.0.0/0
+        description: Allow all
